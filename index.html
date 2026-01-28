@@ -1,3 +1,294 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Favorite Things Analysis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* カラーパレット定義 */
+            --bg-color: #fdfdfd;
+            --text-color: #4a4a4a;
+            --accent-pink: #FEE1E8; /* パステルピンク */
+            --accent-green: #D3F4E6; /* パステルグリーン */
+            --accent-pink-dark: #e8bbc6;
+            --accent-green-dark: #addcc6;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Zen Kaku Gothic New', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            padding: 40px 20px;
+        }
+
+        /* 全体のコンテナ */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        /* ヘッダーデザイン */
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            color: var(--text-color);
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* タイトルの装飾（マーカー風） */
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: -10px;
+            width: 110%;
+            height: 15px;
+            background: linear-gradient(90deg, var(--accent-pink), var(--accent-green));
+            z-index: -1;
+            border-radius: 8px;
+            opacity: 0.7;
+        }
+
+        /* グリッドレイアウト */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            align-items: start; /* カードの高さを内容に合わせる */
+        }
+
+        /* カード全体のデザイン */
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid rgba(0,0,0,0.02);
+            overflow: hidden; /* 角丸からはみ出た画像を隠す */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+        }
+
+        /* --- 画像エリアのスタイル --- */
+        .card-image-container {
+            width: 100%;
+            height: 200px; /* 画像の高さを固定 */
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* 画像の比率を保ちつつエリア全体を埋める */
+            transition: transform 0.5s ease;
+        }
+        
+        .card:hover .card-image-container img {
+            transform: scale(1.05); /* ホバー時に少し拡大 */
+        }
+
+        /* カード上部のアクセントカラーボーダー */
+        .card:nth-child(odd) .card-image-container::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 6px;
+            background-color: var(--accent-pink-dark);
+        }
+        .card:nth-child(even) .card-image-container::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 6px;
+            background-color: var(--accent-green-dark);
+        }
+        /* ------------------------- */
+
+
+        /* --- テキストエリアのスタイル --- */
+        .card-content {
+            padding: 25px 30px 30px;
+        }
+
+        /* カテゴリタイトル */
+        h2 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        /* リストスタイル */
+        ul {
+            list-style: none;
+            padding-left: 5px;
+        }
+
+        li {
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+        
+        /* 通常リストの点 */
+        .normal-list li::before {
+             content: '・';
+             margin-right: 5px;
+             color: #aaa;
+        }
+
+        /* サブブランドなどの階層表現 */
+        .sub-list {
+            margin-top: 8px;
+            margin-left: 15px;
+            padding-left: 15px;
+            border-left: 2px solid #eee;
+        }
+        
+        .sub-list li {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 6px;
+        }
+        .sub-list li::before {
+            content: none; /* サブリストは点を消す */
+        }
+
+        /* タグ風スタイル */
+        .tag-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .tag {
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .card:nth-child(odd) .tag {
+            background-color: var(--accent-pink);
+            color: #555;
+        }
+
+        .card:nth-child(even) .tag {
+            background-color: var(--accent-green);
+            color: #555;
+        }
+
+        /* スマホ対応 */
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            .grid {
+                grid-template-columns: 1fr;
+            }
+            .card-image-container {
+                height: 180px; /* スマホでは少し低く */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>私の好きなもの分析</h1>
+            <p style="margin-top:10px; color:#888; font-size:0.9rem;">My Favorite Things & Style</p>
+        </header>
+
+        <div class="grid">
+            
+            <section class="card">
+                <div class="card-image-container">
+                    <img src="https://images.unsplash.com/photo-1520006403909-838d6b92c22e?q=80&w=500&auto=format&fit=crop" alt="Fashion Image">
+                </div>
+                <div class="card-content">
+                    <h2>Fashion Brand</h2>
+                    <ul class="normal-list">
+                        <li><strong>アンビテックス</strong>
+                            <ul class="sub-list">
+                                <li>bulle de savon<br><span style="font-size:0.8em; opacity:0.7;">(ビュル デ サボン)</span></li>
+                                <li>l’atelier du savon<br><span style="font-size:0.8em; opacity:0.7;">(アトリエ ドゥ サボン)</span></li>
+                            </ul>
+                        </li>
+                        <li>ミナペルホネン</li>
+                        <li>アンティパスト</li>
+                        <li>furfur</li>
+                        <li>プープレ</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-image-container">
+                    <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=500&auto=format&fit=crop" alt="Accessories Image">
+                </div>
+                <div class="card-content">
+                    <h2>Accessories</h2>
+                    <div class="tag-container">
+                        <span class="tag">パートナールポック</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                 <div class="card-image-container">
+                    <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=500&auto=format&fit=crop" alt="Interior Image">
+                </div>
+                <div class="card-content">
+                    <h2>Interior</h2>
+                    <ul class="normal-list">
+                        <li>パリのアパルトマン風</li>
+                        <li>個性的でアートな空間</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-image-container">
+                    <img src="https://images.unsplash.com/photo-1529338296731-c4273c9b5302?q=80&w=500&auto=format&fit=crop" alt="Lifestyle Image">
+                </div>
+                <div class="card-content">
+                    <h2>Lifestyle</h2>
+                    <div class="tag-container">
+                        <span class="tag">ミニマリスト</span>
+                        <span class="tag">無印良品</span>
+                        <span class="tag">北欧雑貨</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="card">
+                <div class="card-image-container">
                     <img src="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?q=80&w=500&auto=format&fit=crop" alt="Painters Image">
                 </div>
                 <div class="card-content">
